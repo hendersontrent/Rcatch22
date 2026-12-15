@@ -21,10 +21,6 @@ Encoding: UTF-8
 LazyData: true
 Depends: 
     R (>= 3.5.0)
-Imports: 
-    Rcpp (>= 0.12.15)
-LinkingTo: 
-    Rcpp
 Suggests:
     knitr,
     markdown,

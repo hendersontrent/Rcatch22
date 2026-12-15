@@ -1,3 +1,7 @@
+# Rcatch22 (development version)
+
+* Removes the dependency on Rcpp, so installing from source no longer needs a C++ compiler.
+
 # Rcatch22 1.0.0
 
 * Updates the C code to catch22 v1.2.0.

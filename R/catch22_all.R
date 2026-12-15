@@ -33,14 +33,14 @@ catch22_all <- function(data, catch24 = FALSE, short_names = FALSE, mask_nans = 
                         return_masked = FALSE){
 
    check_series(data)
-   res <- catch22_compute_cpp(as.double(data), isTRUE(catch24), isTRUE(mask_nans))
+   res <- .Call(C_catch22_compute, as.double(data), isTRUE(catch24), isTRUE(mask_nans))
 
    if(!res$ok){
       warning("the time series is empty or contains NaN/NA/Inf; all features are NaN",
               call. = FALSE)
    }
 
-   features <- catch22_feature_table_cpp(isTRUE(catch24))
+   features <- .Call(C_catch22_feature_table, isTRUE(catch24))
    outData <- data.frame(names = features$name, values = res$values,
                          stringsAsFactors = FALSE)
 
@@ -80,10 +80,10 @@ catch22_feature <- function(data, feature, mask_nans = TRUE){
       stop("feature must be a single feature name", call. = FALSE)
    }
 
-   index <- catch22_feature_index_cpp(feature)
+   index <- .Call(C_catch22_feature_index, feature)
 
    if(index < 0){
-      features <- catch22_feature_table_cpp(TRUE)
+      features <- .Call(C_catch22_feature_table, TRUE)
       msg <- paste0("no catch22 feature named '", feature,
                     "'; see catch22_feature_table(catch24 = TRUE)")
       legacy <- match(feature, features$legacy_name)
@@ -115,7 +115,7 @@ catch22_feature <- function(data, feature, mask_nans = TRUE){
 #'
 
 catch22_feature_table <- function(catch24 = FALSE){
-   return(catch22_feature_table_cpp(isTRUE(catch24)))
+   return(.Call(C_catch22_feature_table, isTRUE(catch24)))
 }
 
 #--------------------- Internal helpers -----------------------
@@ -130,7 +130,7 @@ check_series <- function(data){
 compute_feature <- function(data, index, mask_nans = TRUE){
 
    check_series(data)
-   res <- catch22_compute_feature_cpp(as.double(data), index, isTRUE(mask_nans))
+   res <- .Call(C_catch22_compute_feature, as.double(data), index, isTRUE(mask_nans))
 
    if(!res$ok){
       warning("the time series is empty or contains NaN/NA/Inf; the feature is NaN",
@@ -142,5 +142,5 @@ compute_feature <- function(data, index, mask_nans = TRUE){
 
 # Compute a feature by its name (for the per-feature functions)
 compute_named_feature <- function(data, name, mask_nans = TRUE){
-   return(compute_feature(data, catch22_feature_index_cpp(name), mask_nans))
+   return(compute_feature(data, .Call(C_catch22_feature_index, name), mask_nans))
 }
