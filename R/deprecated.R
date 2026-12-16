@@ -96,7 +96,7 @@ RENAMED_ONLY <- c("DN_Mean", "DN_Spread_Std", "MD_hrv_classic_pnn40",
 
 # Compute the feature whose name before v1.0 was legacy_name, with a deprecation warning
 deprecated_feature <- function(x, legacy_name, mask_nans = TRUE){
-   features <- catch22_feature_table_cpp(TRUE)
+   features <- .Call(C_catch22_feature_table, TRUE)
    name <- features$name[match(legacy_name, features$legacy_name)]
    if(legacy_name %in% RENAMED_ONLY){
       why <- "renamed in catch22 v1.0"
