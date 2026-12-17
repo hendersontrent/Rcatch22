@@ -1,7 +1,3 @@
-# Rcatch22 (development version)
-
-* Removes the dependency on Rcpp, so installing from source no longer needs a C++ compiler.
-
 # Rcatch22 1.0.0
 
 * Updates the C code to catch22 v1.2.0.
@@ -24,6 +20,7 @@
 * The R code calls the catch22 C library's single entry point (`catch22_compute`), which does the z-scoring, masking and `NaN` handling, and takes the feature names from the C library.
 * Removes the dependency on rlang.
 * Tests check that every feature reproduces catch22 v1.2.0's expected outputs on its basic, simulated and pathological test data.
+* Removes the dependency on Rcpp, so installing from source no longer needs a C++ compiler.
 
 # Rcatch22 0.3.0
 
